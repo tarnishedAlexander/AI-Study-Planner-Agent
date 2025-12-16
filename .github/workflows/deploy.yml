@@ -16,4 +16,4 @@ jobs:
       - name: Deploy
         run: |
           echo "GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}" > backend/.env
-          docker-compose up --build -d
+          docker compose up --build -d
