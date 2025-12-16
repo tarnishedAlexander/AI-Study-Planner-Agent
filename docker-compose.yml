@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: study-planner-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend:/app
+    networks:
+      - study-planner-network
+
+  frontend:
+    build: ./templates
+    container_name: study-planner-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - study-planner-network
+
+networks:
+  study-planner-network:
+    driver: bridge
